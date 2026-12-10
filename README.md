@@ -1,7 +1,7 @@
 # Tax Calculator
 
 ## Quick Summary
-This is my first ever project using GitHub independently. I am implementing a tax calculator that takes into account the different tax brackets, different National Insurance payments, and student loan payments to then return the take-home income. I am using Java for the program, utilizing the object-oriented programming skills I have learnt in my first year of my Computer Science degree.
+This is my first ever project using GitHub independently. I am implementing a tax calculator that takes into account the different tax brackets, different National Insurance payments, and student loan payments to then return the take-home income. I am using Java for the program, utilizing the object-oriented programming skills I have learnt in the first semester of my Computer Science degree.
 
 ## Different Functions and Details
 - **CalculateTax()** - Upcoming - Returns tax deductions, using different tax brackets
@@ -12,3 +12,7 @@ This is my first ever project using GitHub independently. I am implementing a ta
 
 ## Update Log
 
+### Update 1: 12/10/26 ###
+- Implemented CalculateTax() - Returning tax deduction
+- Implemented CalculateNI() - Return NI deduction
+- Implemented basic user menu using switch statement
