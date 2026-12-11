@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Calculator {
 
     private double yearlySalary;
@@ -27,12 +29,27 @@ public class Calculator {
             return 0;
         }
         if(yearlySalary > 12570 && yearlySalary <= 50270) {
-            return (yearlySalary - 12570)*0.8;
+            return (yearlySalary - 12570)*0.08;
         }
         if(yearlySalary > 50270) {
-            return (yearlySalary - 50270)*0.2 + (50270 - 12570)*0.8;
+            return (yearlySalary - 50270)*0.02 + (50270 - 12570)*0.08;
         }
         return 0;
+    }
+
+    public double calculateStudentLoan() {
+        if(yearlySalary <= 25000) {
+            return 0;
+        }
+        return (yearlySalary - 25000) * 0.09;
+    }
+
+    public double calculateTakeHomeIncomeWithLoan() {
+        return yearlySalary - (calculateTax() + calculateNI() + calculateStudentLoan());
+    }
+
+    public double calculateTakeHomeIncomeWithoutLoan() {
+        return yearlySalary - (calculateTax() + calculateNI());
     }
 
 }
