@@ -12,7 +12,15 @@ This is my first ever project using GitHub independently. I am implementing a ta
 
 ## Update Log
 
-### Update 1: 12/10/26 ###
+### Update 1: 10/12/26 ###
 - Implemented CalculateTax() - Returning tax deduction
 - Implemented CalculateNI() - Return NI deduction
 - Implemented basic user menu using switch statement
+
+### Update 2: 11/12/26 ###
+- Implemented CalculateStudentLoan() - Returning deductions for student loan
+- Implemented CalculateTakeHomeIncomeWithLoan - Returning take-home income with a loan
+- Implemented CalculateTakeHomeIncomeWithoutLoan - Returning take-home income without a loan
+- Fixed error causing NI deductions being too large
+- Improved basic user menu using Exit option and making a continuous loop
+
