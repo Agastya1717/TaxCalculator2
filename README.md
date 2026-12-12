@@ -24,3 +24,7 @@ This is my first ever project using GitHub independently. I am implementing a ta
 - Fixed error causing NI deductions being too large
 - Improved basic user menu using Exit option and making a continuous loop
 
+### Update 3: 12/12/26 ##
+- Implemented feature allowing toggle of Student Loan deductions
+- Fixed error causing thank you message not being displayed
+- Implemented spacing for cleaner user menu
