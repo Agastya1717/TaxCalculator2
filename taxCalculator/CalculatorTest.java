@@ -25,22 +25,36 @@ public class CalculatorTest {
                     option = scanner.nextInt();
                     break;
                 case 3:
-                    System.out.println("\nYour Student Loan deduction is: £" + calc.calculateStudentLoan());
+                    System.out.print("\nDo you have a student loan? (Yes/No): ");
+                    String studentLoanChecker = scanner.next();
+
+                    if(studentLoanChecker.equalsIgnoreCase("Yes")) {
+                        System.out.println("\nYour student loan deduction is: £" + calc.calculateStudentLoan());
+
+                    } else {
+                        System.out.println("\nYour student loan deduction is: £0.00");
+                    }
+
                     System.out.print("\nPlease enter your requirements: \n1. Calculate Tax\n2. Calculate National Insurance\n3. Calculate Student Loan\n4. Calculate take home income\n5. Exit\nOption: ");
                     option = scanner.nextInt();
                     break;
                 case 4:
-                    System.out.println("\nYour take home salary is going to be: £" + calc.calculateTakeHomeIncomeWithLoan());
+                    System.out.print("\nDo you have a student loan? (Yes/No): ");
+                    studentLoanChecker = scanner.next();
+
+                    if(studentLoanChecker.equalsIgnoreCase("Yes")) {
+                        System.out.println("\nYour take home salary is going to be: £" + calc.calculateTakeHomeIncomeWithLoan());
+                    } else {
+                        System.out.println("\nYour take home salary is going to be: £" + calc.calculateTakeHomeIncomeWithoutLoan());
+                    }
+
                     System.out.print("\nPlease enter your requirements: \n1. Calculate Tax\n2. Calculate National Insurance\n3. Calculate Student Loan\n4. Calculate take home income\n5. Exit\nOption: ");
                     option = scanner.nextInt();
-                    break;
-                case 5:
-                    System.out.println("\nThank you for using the tax calculator!");
                     break;
             }
 
         }
-
+        System.out.println("\nThank you for using the calculator!");
         scanner.close();
     }
 
