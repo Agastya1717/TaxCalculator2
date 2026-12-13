@@ -1,4 +1,4 @@
-import java.util.Scanner;
+import java.math.BigDecimal;
 
 public class Calculator {
 
@@ -37,19 +37,53 @@ public class Calculator {
         return 0;
     }
 
-    public double calculateStudentLoan() {
-        if(yearlySalary <= 25000) {
-            return 0;
-        }
-        return (yearlySalary - 25000) * 0.09;
+    public double calculateStudentLoan(int planNumber) {
+    double threshold;
+    double rate = 0.09;
+
+    switch (planNumber) {
+        case 1:
+            threshold = 26900;
+            break;
+        case 2:
+            threshold = 29385;
+            break;
+        case 3:
+            threshold = 21000;
+            rate = 0.06;
+            break;
+        case 4:
+            threshold = 33795;
+            break;
+        case 5:
+            threshold = 25000;
+            break;
+        default:
+            return 0.0;
     }
 
-    public double calculateTakeHomeIncomeWithLoan() {
-        return yearlySalary - (calculateTax() + calculateNI() + calculateStudentLoan());
+    if (yearlySalary <= threshold) {
+        return 0.0;
+    }
+
+    return (yearlySalary - threshold) * rate;
+}
+    
+
+    public double calculateTakeHomeIncomeWithLoan(int planNumber) {
+        return yearlySalary - (calculateTax() + calculateNI() + calculateStudentLoan(planNumber));
     }
 
     public double calculateTakeHomeIncomeWithoutLoan() {
         return yearlySalary - (calculateTax() + calculateNI());
+    }
+
+    public double getMonthlyTakeHomeIncomeWithLoan(int planNumber) {
+        return Math.round((calculateTakeHomeIncomeWithLoan(planNumber) / 12) * 100.0) / 100.0;
+    }
+
+    public double getMonthlyTakeHomeIncomeWithoutLoan() {
+        return Math.round((calculateTakeHomeIncomeWithoutLoan() / 12) * 100.0) / 100.0;
     }
 
 }
