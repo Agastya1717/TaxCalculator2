@@ -28,3 +28,10 @@ This is my first ever project using GitHub independently. I am implementing a ta
 - Implemented feature allowing toggle of Student Loan deductions
 - Fixed error causing thank you message not being displayed
 - Implemented spacing for cleaner user menu
+
+### Update 4: 13/12/26 ###
+- Implemented TakeHomeMonthly() - Returning aaverage take-home income per month
+- Implemented different plans for student loan payments
+- Implemented choice of plan in user menu 
+- Implemented new choice of monthly income in user menu 
+- Switched from switch statements to IF statements in StudentLoanDeductions() to implement integer plan numbers
