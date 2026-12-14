@@ -9,6 +9,7 @@ This is my first ever project using GitHub independently. I am implementing a ta
 - **CalculateStudentLoan()** - Upcoming - Returns Student Loan deductions, using different payment plans
 - **TakeHomeYearly()** - Upcoming - Returns take-home income per year after deductions
 - **TakeHomeMonthly()** - Upcoming - Returns take-home income per month after deductions
+- **PensionContribution** - Upcoming - Allows tax free pension contributions
 
 ## Update Log
 
