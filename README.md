@@ -36,3 +36,9 @@ This is my first ever project using GitHub independently. I am implementing a ta
 - Implemented choice of plan in user menu 
 - Implemented new choice of monthly income in user menu 
 - Switched from switch statements to IF statements in StudentLoanDeductions() to implement integer plan numbers
+
+### Update 5: 15/12/26 ###
+- Implemented PensionContribution() - Allowing for pension contribution to be seen with tax relief 
+- Implemented choice of pension contribution is user menu 
+- Fixed bug requesting student loan plan even when student loan was denied
+- Fixed bug causing decimal places more than 2 decimal places
