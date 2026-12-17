@@ -14,13 +14,13 @@ public class Calculator {
             return 0;
         }
         if(yearlySalary > 12570 && yearlySalary <= 50270) {
-            return (yearlySalary - 12570) * 0.2;
+            return Math.round((yearlySalary - 12570) * 0.2 * 100.0) / 100.0;
         }
         if(yearlySalary > 50270 && yearlySalary <= 125140) {
-            return (yearlySalary - 50270)*0.4 + (50270 - 12570)*0.2;
+            return Math.round(((yearlySalary - 50270)*0.4 + (50270 - 12570)*0.2) * 100.0) / 100.0;
         }
         if(yearlySalary > 125140) {
-            return (yearlySalary - 125140)*0.45 + (125140 - 50270)*0.4 + (50270 - 12570)*0.2;
+            return Math.round((yearlySalary - 125140)*0.45 + (125140 - 50270)*0.4 + (50270 - 12570)*0.2 * 100.0) / 100.0;
         }
         return 0;
     }
@@ -31,10 +31,10 @@ public class Calculator {
             return 0;
         }
         if(yearlySalary > 12570 && yearlySalary <= 50270) {
-            return (yearlySalary - 12570)*0.08;
+            return Math.round((yearlySalary - 12570)*0.08 * 100.0) / 100.0;
         }
         if(yearlySalary > 50270) {
-            return (yearlySalary - 50270)*0.02 + (50270 - 12570)*0.08;
+            return Math.round((yearlySalary - 50270)*0.02 + (50270 - 12570)*0.08 * 100.0) / 100.0;
         }
         return 0;
     }
@@ -69,45 +69,45 @@ public class Calculator {
             return 0.0;
         }
 
-        return (yearlySalary - threshold) * rate;
+        return Math.round((yearlySalary - threshold) * rate * 100.0) / 100.0;
     }
     
 
-    public double calculateTakeHomeIncomeWithLoan(int planNumber) {
-        return yearlySalary - (calculateTax() + calculateNI() + calculateStudentLoan(planNumber));
+    public double calculateTakeHomeIncomeWithLoan(int planNumber, double yearlyPensionAmount) {
+        return Math.round((yearlySalary - (calculateTax() + calculateNI() + calculateStudentLoan(planNumber) - pensionContribution(yearlyPensionAmount))) * 100.0) / 100.0;
     }
 
 
-    public double calculateTakeHomeIncomeWithoutLoan() {
-        return yearlySalary - (calculateTax() + calculateNI());
+    public double calculateTakeHomeIncomeWithoutLoan(double yearlyPensionAmount) {
+        return Math.round((yearlySalary - (calculateTax() + calculateNI() - pensionContribution(yearlyPensionAmount))) * 100.0) / 100.0;
     }
 
 
-    public double getMonthlyTakeHomeIncomeWithLoan(int planNumber) {
-        return Math.round((calculateTakeHomeIncomeWithLoan(planNumber) / 12) * 100.0) / 100.0;
+    public double getMonthlyTakeHomeIncomeWithLoan(int planNumber, double yearlyPensionAmount) {
+        return Math.round((calculateTakeHomeIncomeWithLoan(planNumber, yearlyPensionAmount) / 12) * 100.0) / 100.0;
     }
 
 
-    public double getMonthlyTakeHomeIncomeWithoutLoan() {
-        return Math.round((calculateTakeHomeIncomeWithoutLoan() / 12) * 100.0) / 100.0;
+    public double getMonthlyTakeHomeIncomeWithoutLoan(double yearlyPensionAmount) {
+        return Math.round((calculateTakeHomeIncomeWithoutLoan(yearlyPensionAmount) / 12) * 100.0) / 100.0;
     }
 
     
     public double pensionContribution(double yearlyPensionAmount){
         if(yearlySalary <= 12570) {
-            return yearlyPensionAmount;
+            return Math.round(yearlyPensionAmount * 100.0) / 100.0;
         }
         if(yearlySalary > 12570 && yearlySalary <= 50270) {
-            return yearlyPensionAmount + (yearlyPensionAmount * 0.2);
+            return Math.round((yearlyPensionAmount + (yearlyPensionAmount * 0.2)) * 100.0) / 100.0;
         }
         if(yearlySalary > 50270 && yearlySalary <= 125140) {
-            return yearlyPensionAmount + (yearlyPensionAmount * 0.4);
+            return Math.round((yearlyPensionAmount + (yearlyPensionAmount * 0.4)) * 100.0) / 100.0;
         }
         if(yearlySalary > 125140) {
-            return yearlyPensionAmount + (yearlyPensionAmount * 0.45);
+            return Math.round((yearlyPensionAmount + (yearlyPensionAmount * 0.45)) * 100.0) / 100.0;
         }
         else {
-            return yearlyPensionAmount;
+            return Math.round(yearlyPensionAmount * 100.0) / 100.0;
         }
     }
 }

@@ -42,3 +42,6 @@ This is my first ever project using GitHub independently. I am implementing a ta
 - Implemented choice of pension contribution is user menu 
 - Fixed bug requesting student loan plan even when student loan was denied
 - Fixed bug causing decimal places more than 2 decimal places
+
+### Update 6: 17/12/26 ###
+- Fixed take home income not adjusting to pension contribution

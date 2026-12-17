@@ -12,6 +12,17 @@ public class CalculatorTest {
         System.out.print("\nPlease enter your yearly pension contribution: £");
         double yearlyPensionAmount = scanner.nextDouble();
 
+        System.out.print("\nDo you have a student loan? (Yes/No): ");
+        String studentLoanChecker = scanner.next();
+
+
+        int planNumber = 0;
+        if(studentLoanChecker.equalsIgnoreCase("Yes")) {
+            System.out.print("\nPlease enter your student loan plan number (1, 2, 3, 4, or 5): ");
+            planNumber = scanner.nextInt();
+        }
+
+
         System.out.print("Please enter your requirements: \n1. Calculate Tax\n2. Calculate National Insurance\n3. Calculate Student Loan\n4. Calculate take home income\n5. Calculate monthly take home income\n6. Calculate Pension Contribution and Relief\n7. Exit\nOption: ");
         int option = scanner.nextInt();
 
@@ -29,13 +40,7 @@ public class CalculatorTest {
                     option = scanner.nextInt();
                     break;
                 case 3:
-                    System.out.print("\nDo you have a student loan? (Yes/No): ");
-                    String studentLoanChecker = scanner.next();
-
                     if(studentLoanChecker.equalsIgnoreCase("Yes")) {
-                        System.out.print("\nPlease enter your student loan plan number (1, 2, 3, 4, or 5): ");
-                         int planNumber = scanner.nextInt();
-
                         System.out.println("\nYour student loan deduction is: £" + calc.calculateStudentLoan(planNumber));
                     } else {
                         System.out.println("\nYour student loan deduction is: £0.00");
@@ -45,32 +50,23 @@ public class CalculatorTest {
                     option = scanner.nextInt();
                     break;
                 case 4:
-                    System.out.print("\nDo you have a student loan? (Yes/No): ");
-                    studentLoanChecker = scanner.next();
-
-                    if(studentLoanChecker.equalsIgnoreCase("Yes")) {
-                        System.out.print("\nPlease enter your student loan plan number (1, 2, 3, 4, or 5): ");
-                        planNumber = scanner.nextInt();
-
-                        System.out.println("\nYour take home salary is going to be: £" + calc.calculateTakeHomeIncomeWithLoan(planNumber));
-                    } else {
-                        System.out.println("\nYour take home salary is going to be: £" + calc.calculateTakeHomeIncomeWithoutLoan());
+                    
+                    if(studentLoanChecker.equalsIgnoreCase("Yes")){
+                        System.out.println("\nYour take home salary is going to be: £" + calc.calculateTakeHomeIncomeWithLoan(planNumber, yearlyPensionAmount));
+                    } 
+                    else {
+                        System.out.println("\nYour take home salary is going to be: £" + calc.calculateTakeHomeIncomeWithoutLoan(yearlyPensionAmount));
                     }
 
                     System.out.print("\nPlease enter your requirements: \n1. Calculate Tax\n2. Calculate National Insurance\n3. Calculate Student Loan\n4. Calculate take home income\n5. Calculate monthly take home income\n6. Calculate Pension Contribution and Relief\n7. Exit\nOption: ");
                     option = scanner.nextInt();
                     break;
                 case 5:
-                    System.out.print("\nDo you have a student loan? (Yes/No): ");
-                    studentLoanChecker = scanner.next();
 
                     if(studentLoanChecker.equalsIgnoreCase("Yes")) {
-                        System.out.print("\nPlease enter your student loan plan number (1, 2, 3, 4, or 5): ");
-                        planNumber = scanner.nextInt(); 
-
-                        System.out.println("\nYour monthly take home salary is going to be: £" + calc.getMonthlyTakeHomeIncomeWithLoan(planNumber));
+                        System.out.println("\nYour monthly take home salary is going to be: £" + calc.getMonthlyTakeHomeIncomeWithLoan(planNumber, yearlyPensionAmount));
                     } else {
-                        System.out.println("\nYour monthly take home salary is going to be: £" + calc.getMonthlyTakeHomeIncomeWithoutLoan());
+                        System.out.println("\nYour monthly take home salary is going to be: £" + calc.getMonthlyTakeHomeIncomeWithoutLoan(yearlyPensionAmount));
                     }
 
                     System.out.print("\nPlease enter your requirements: \n1. Calculate Tax\n2. Calculate National Insurance\n3. Calculate Student Loan\n4. Calculate take home income\n5. Calculate monthly take home income\n6. Calculate Pension Contribution and Relief\n7. Exit\nOption: ");
